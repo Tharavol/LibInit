@@ -295,6 +295,11 @@ end
 -- @treturn widget dropdown widget object
 --
 	function factory:DropDown(father,current,list,...)
+	-- This build doesn't bundle MSA-DropDownMenu-1.0 (All Rights Reserved), so the
+	-- dropdown works only when another addon loads it.
+	if not MSA_DropDownMenu_Create then
+		error("LibInit factory:DropDown needs MSA-DropDownMenu-1.0, which this build doesn't include",2)
+	end
 	local frame,name=SetUp(father,"Dropdown",...)
 	frame:SetHeight(50)
 	frame:SetWidth(frame.maxwidth)
